@@ -11,8 +11,10 @@
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Dark colours: used when the visitor's system is dark (unless they picked
+   light with the toggle), or when they picked dark with the toggle. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0f1012;
     --text: #f2f2f4;
     --body: #c4c6cd;
@@ -20,7 +22,39 @@
     --rule: #23252a;
     --accent: #ff7a5c;
     --accent-tint: #2a1813;
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1012;
+  --text: #f2f2f4;
+  --body: #c4c6cd;
+  --muted: #868a96;
+  --rule: #23252a;
+  --accent: #ff7a5c;
+  --accent-tint: #2a1813;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+/* ---------- Light / dark toggle ---------- */
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 20;
+  display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; padding: 0;
+  color: var(--text); background: var(--bg);
+  border: 1px solid var(--rule); border-radius: 50%;
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: none; }
 }
 
 /* ---------- Base ---------- */
